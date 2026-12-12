@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: .
+    ports:
+      - "${BIND_IP}:${APP_PORT}:80"
+    volumes:
+      - .:/var/www/html
+    env_file:
+      - .env
+    restart: ${RESTART_POLICY:-no}
