@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Server;
+use Illuminate\Support\Str;
+use App\Services\ServerManagerService;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Request;
-use App\Models\Server;
 use Illuminate\View\View;
-use App\Services\ServerManagerService;
-
 
 class HomeController extends Controller
 {
-    public function index(Request $request, ServerManagerService $manager) :View
+    public function index(Request $request, ServerManagerService $manager): View
     {
         $servers = Server::all();
         $resources = [];
@@ -20,28 +20,40 @@ class HomeController extends Controller
         // 接続可能なサーバーのリソース情報を取得
         foreach ($servers as $server) {
 
-            $health = $manager->health($server);
-            if (!$health) {
-                $resources[$server->id] = [
-                    'cpu' => null,
-                    'memory' => null,
-                ];
+            if (!$manager->health($server)) {
                 continue;
             }
 
             try {
-                $cpu = $manager->cpu($server);
-                
-
-                $memory = $manager->memory($server);
-
-
                 $resources[$server->id] = [
-                    'cpu' => $cpu,
-                    'memory' => $memory,
+                    'cpu' => $manager->cpu($server),
+                    'memory' => $manager->memory($server),
+                    'storage' => $manager->storage($server),
+                    'containers' => collect($manager->containers($server))
+                        ->where('state', 'running')
+                        ->map(function ($container) {
+                            $name = ltrim($container['names'][0], '/');
+                            $project = $container['labels']['com.docker.compose.project'] ?? null;
+
+                            return [
+                                'id' => $container['id'],
+                                'name' => $project
+                                    ? Str::after($name, $project . '-')
+                                    : $name,
+                                'image' => $container['image'],
+                                'state' => $container['state'],
+                                'project' => $project ?? 'その他',
+                                'ports' => $container['ports'] ?? [],
+                            ];
+                        })
+                        ->sortBy('name')
+                        ->groupBy('project')
+                        ->sortKeys()
+                        ->toArray(),
                 ];
             } catch (ConnectionException | RequestException $e) {
-                dd($e->getMessage());
+                report($e);
+                continue;
             }
         }
 

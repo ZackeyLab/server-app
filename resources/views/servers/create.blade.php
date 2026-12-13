@@ -1,6 +1,12 @@
 <x-layouts.app title="サーバー作成">
 <div class="max-w-lg mx-auto flex flex-col gap-4">
 
+    <!-- 一覧に戻るリンク -->
+    <a href="{{ route('servers.index') }}" class="flex items-center gap-2">
+        <x-lucide-undo-2 class="size-4 text-slate-600" />
+        <p class="text-slate-600 text-sm">一覧に戻る</p>
+    </a>
+        
     <!-- タイトル -->
     <h1 class="text-2xl font-bold text-slate-600">サーバー新規登録</h1>
 
@@ -30,9 +36,6 @@
 
         </div>
         <div class="flex gap-4">
-            <x-form.button class="w-full" type="button" color="secondary" onclick="location.href='{{ route('servers.index') }}'">
-                キャンセル
-            </x-form.button>
             <x-form.button class="w-full" type="submit">
                 作成
             </x-form.button>

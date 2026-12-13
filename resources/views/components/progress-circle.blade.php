@@ -1,7 +1,7 @@
 @props([
     'name',
     'usage' => 0,
-    'sub' => ''
+
 ])
 
 @php
@@ -15,7 +15,7 @@
         <path
             d="M 22.73 120.71 A 80 80 0 1 1 177.27 120.71"
             class="fill-none stroke-slate-100"
-            stroke-width="10"
+            stroke-width="8"
             stroke-linecap="round"
         />
 
@@ -23,8 +23,8 @@
         @if ($progress > 0)
             <path
                 d="M 22.73 120.71 A 80 80 0 1 1 177.27 120.71"
-                class="fill-none stroke-blue-500"
-                stroke-width="10"
+                class="fill-none stroke-blue-400"
+                stroke-width="8"
                 stroke-linecap="round"
                 pathLength="100"
                 stroke-dasharray="{{ $progress }} 100"
@@ -34,20 +34,15 @@
     </svg>
 
     {{-- 中央の文字 --}}
-    <div class="absolute inset-0 flex flex-col gap-2 items-center justify-end">
+    <div class="absolute inset-0 flex flex-col items-center justify-end">
 
-        <span class="text-sm font-bold text-slate-600">
+        <span class="text-sm text-slate-400">
             {{ $name }}
         </span>
 
-        <span class="text-3xl font-bold text-slate-600">
+        <span class="text-2xl font-bold text-slate-600">
             {{ $progress }}%
         </span>
-
-        <span class="text-sm text-slate-400">
-            {{ $sub }}
-        </span>
-
 
     </div>
 </div>

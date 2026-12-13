@@ -1,6 +1,12 @@
 <x-layouts.app title="サーバー編集">
 <div class="max-w-lg mx-auto flex flex-col gap-4">
 
+    <!-- 詳細に戻るリンク -->
+    <a href="{{ route('servers.show', $server) }}" class="flex items-center gap-2">
+        <x-lucide-undo-2 class="size-4 text-slate-600" />
+        <p class="text-slate-600 text-sm">詳細に戻る</p>
+    </a>
+
     <!-- タイトル -->
     <h1 class="text-2xl font-bold text-slate-600">サーバー編集</h1>
 
@@ -37,7 +43,7 @@
                 class="w-full"
                 type="button"
                 color="secondary"
-                :href="route('servers.index')"
+                :href="route('servers.show', $server)"
             >
                 キャンセル
             </x-form.button>
@@ -48,18 +54,7 @@
 
     </form>
 
-    <form
-        action="{{ route('servers.destroy', $server) }}"
-        method="POST"
-        class="max-w-md"
-        onsubmit="return confirm('このサーバーを削除しますか？')"
-    >
-        @csrf
-        @method('DELETE')
-        <x-form.button type="submit" color="danger">
-            削除
-        </x-form.button>
-    </form>
+
 
 </div>
 </x-layouts.app>

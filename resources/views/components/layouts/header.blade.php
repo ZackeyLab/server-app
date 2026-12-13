@@ -18,18 +18,20 @@
         {{-- ユーザー情報 --}}
         <div class="flex items-center gap-4">
             @auth
-                <p class="text-slate-600 font-medium">
-                    {{ auth()->user()->name }}
-                </p>
+                <div class="flex items-center gap-1">
+                    <x-lucide-circle-user-round class="size-4 text-slate-600" />
+                    <p class="text-slate-600 text-medium">{{ auth()->user()->name }} </p>
+                </div>
+
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <x-form.button color="secondary" type="submit">
-                        ログアウト
+                        <x-lucide-log-out class="size-5 text-slate-600" />
                     </x-form.button>
                 </form>
             @else
                 <x-form.button href="{{ route('login') }}">
-                    ログイン
+                    <x-lucide-log-in class="size-5 text-white" />
                 </x-form.button>
             @endauth
         </div>

@@ -3,7 +3,7 @@
 
     <!-- 上部セクション（タイトル＋新規作成ボタン） -->
     <div class="flex justify-between items-center">
-        <h1 class="text-2xl font-bold text-slate-600">サーバー稼働</h1>
+        <h1 class="text-2xl font-bold text-slate-600">サーバー稼働状況</h1>
         <x-form.button
             type="button"
             color="secondary"

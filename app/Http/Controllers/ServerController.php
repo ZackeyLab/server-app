@@ -7,6 +7,9 @@ use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use App\Models\Server;
 use App\Services\ServerManagerService;
+use Illuminate\Support\Str;
+use Illuminate\Http\Client\ConnectionException;
+use GuzzleHttp\Exception\RequestException;
 
 class ServerController extends Controller
 {
@@ -18,6 +21,52 @@ class ServerController extends Controller
             $server->id => $manager->health($server),
         ]);
         return view('servers.index', compact('servers', 'statuses'));
+    }
+
+    public function show(Server $server, ServerManagerService $manager): View
+    {
+        // 初期値
+        $resources = [
+            'cpu' => null,
+            'memory' => null,
+            'storage' => null,
+            'containers' => [],
+        ];
+
+        // サーバーのリソース情報を取得
+        try {
+            $resources = [
+                'cpu' => $manager->cpu($server),
+                'memory' => $manager->memory($server),
+                'storage' => $manager->storage($server),
+                'containers' => collect($manager->containers($server))
+                    ->map(function ($container) {
+                        $name = ltrim($container['names'][0], '/');
+                        $project = $container['labels']['com.docker.compose.project'] ?? null;
+
+                        return [
+                            'id' => $container['id'],
+                            'name' => $project
+                                ? Str::after($name, $project . '-')
+                                : $name,
+                            'image' => $container['image'],
+                            'state' => $container['state'],
+                            'project' => $project ?? 'その他',
+                            'ports' => $container['ports'] ?? [],
+                        ];
+                    })
+                    ->sortBy('name')
+                    ->groupBy('project')
+                    ->sortKeys()
+                    ->toArray(),
+            ];
+        } catch (ConnectionException | RequestException $e) {
+            report($e);
+        }
+        // サーバーの接続状況を取得
+        $status = $manager->health($server);
+
+        return view('servers.show', compact('server', 'resources', 'status'));
     }
 
     public function create() : View
@@ -42,7 +91,7 @@ class ServerController extends Controller
     {
         $validated = $request->validated();
         $server->update($validated);
-        return redirect()->route('servers.index')
+        return redirect()->route('servers.show', $server)
             ->with('success', 'サーバーを更新しました。');
     }
 

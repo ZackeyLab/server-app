@@ -7,7 +7,7 @@
 @php
     $colors = [
         'primary' => 'bg-slate-600 text-white',
-        'secondary' => 'border border-slate-300 text-slate-600',
+        'secondary' => 'bg-white border border-slate-300 text-slate-600',
         'danger' => 'bg-red-600 text-white',
     ];
 

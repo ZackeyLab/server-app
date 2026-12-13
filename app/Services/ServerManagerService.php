@@ -26,9 +26,11 @@ class ServerManagerService
     public function health(Server $server): bool
     {
         try {
-            return $this->client($server)
-                ->get('/health')
-                ->successful();
+            $response = $this->client($server)->get('/health');
+
+            return $response->successful()
+                && $response->json('service') === 'server-manager'
+                && $response->json('status') === 'ok';
         } catch (ConnectionException) {
             return false;
         }
@@ -50,4 +52,19 @@ class ServerManagerService
             ->json();
     }
 
+    public function storage(Server $server): array
+    {
+        return $this->client($server)
+            ->get('/api/storage')
+            ->throw()
+            ->json();
+    }
+
+    public function containers(Server $server): array
+    {
+        return $this->client($server)
+            ->get('/api/containers')
+            ->throw()
+            ->json();
+    }
 }
