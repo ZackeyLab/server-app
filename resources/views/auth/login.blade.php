@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ログイン | {{ config('app.name') }}</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/icon.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/icon.png') }}?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -16,7 +16,7 @@
         <!-- ロゴとアプリ名 -->
         <div class="flex flex-col items-center justify-center">
             <img
-                src="{{ asset('images/icon.png') }}"
+                src="{{ asset('images/icon.png') }}?v=2"
                 alt="{{ config('app.name') }}"
                 class="w-32 h-32 object-contain"
             >

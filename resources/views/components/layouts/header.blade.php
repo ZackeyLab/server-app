@@ -6,7 +6,7 @@
             class="flex gap-2 items-center justify-center"
         >
             <img
-                src="{{ asset('images/icon.png') }}"
+                src="{{ asset('images/icon.png') }}?v=2"
                 alt="{{ config('app.name') }}"
                 class="w-8 h-8 object-contain"
             >
