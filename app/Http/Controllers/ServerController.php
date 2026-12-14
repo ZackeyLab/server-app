@@ -25,55 +25,66 @@ class ServerController extends Controller
 
     public function show(Server $server, ServerManagerService $manager): View
     {
-        // 初期値
         $resources = [
+            'system' => null,
             'cpu' => null,
             'memory' => null,
+            'swap' => null,
             'storage' => null,
             'containers' => [],
         ];
 
-        // サーバーのリソース情報を取得
+        // システム構成情報を取得
         try {
-            $resources = [
-                'cpu' => $manager->cpu($server),
-                'memory' => $manager->memory($server),
-                'storage' => $manager->storage($server),
-                'containers' => collect($manager->containers($server))
-                    ->map(function ($container) {
-                        $name = ltrim($container['names'][0], '/');
-                        $project = $container['labels']['com.docker.compose.project'] ?? null;
-
-                        return [
-                            'id' => $container['id'],
-                            'name' => $project
-                                ? Str::after($name, $project . '-')
-                                : $name,
-                            'image' => $container['image'],
-                            'state' => $container['state'],
-                            'project' => $project ?? 'その他',
-                            'ports' => $container['ports'] ?? [],
-                        ];
-                    })
-                    ->sortBy('name')
-                    ->groupBy('project')
-                    ->sortKeys()
-                    ->toArray(),
-            ];
+            $resources = array_replace(
+                $resources,
+                $manager->system($server),
+            );
         } catch (ConnectionException | RequestException $e) {
             report($e);
         }
-        // サーバーの接続状況を取得
+
+        // コンテナ情報を取得
+        try {
+            $resources['containers'] = collect($manager->containers($server))
+                ->map(function ($container) {
+                    $name = ltrim($container['names'][0], '/');
+                    $project = $container['labels']['com.docker.compose.project'] ?? null;
+
+                    return [
+                        'id' => $container['id'],
+                        'name' => $project
+                            ? Str::after($name, $project . '-')
+                            : $name,
+                        'image' => $container['image'],
+                        'state' => $container['state'],
+                        'project' => $project ?? 'その他',
+                        'ports' => $container['ports'] ?? [],
+                    ];
+                })
+                ->sortBy('name')
+                ->groupBy('project')
+                ->sortKeys()
+                ->toArray();
+        } catch (ConnectionException | RequestException $e) {
+            report($e);
+        }
+
+        // 接続状況を取得
         $status = $manager->health($server);
 
-        return view('servers.show', compact('server', 'resources', 'status'));
+        return view('servers.show', compact(
+            'server',
+            'resources',
+            'status',
+        ));
     }
 
     public function create() : View
     {
         return view('servers.create');
     }
-    
+
     public function store(StoreRequest $request) : RedirectResponse
     {
         $validated = $request->validated();

@@ -26,9 +26,7 @@ class HomeController extends Controller
 
             try {
                 $resources[$server->id] = [
-                    'cpu' => $manager->cpu($server),
-                    'memory' => $manager->memory($server),
-                    'storage' => $manager->storage($server),
+                    ...$manager->status($server),
                     'containers' => collect($manager->containers($server))
                         ->where('state', 'running')
                         ->map(function ($container) {

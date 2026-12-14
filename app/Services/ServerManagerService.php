@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Http;
 class ServerManagerService
 {
     /**
-     * Get an HTTP client configured for the given server.
+     * HTTPクライアントの生成
      */
     private function client(Server $server): PendingRequest
     {
@@ -23,6 +23,9 @@ class ServerManagerService
             ->timeout(3);
     }
 
+    /**
+     * 死活確認
+     */
     public function health(Server $server): bool
     {
         try {
@@ -36,30 +39,31 @@ class ServerManagerService
         }
     }
 
-    public function cpu(Server $server): array
+    /**
+     * 稼働情報の取得
+     */
+    public function status(Server $server): array
     {
         return $this->client($server)
-            ->get('/api/cpu')
+            ->get('/api/status')
             ->throw()
             ->json();
     }
 
-    public function memory(Server $server): array
+    /**
+     * 構成情報の取得
+     */
+    public function system(Server $server): array
     {
         return $this->client($server)
-            ->get('/api/memory')
+            ->get('/api/system')
             ->throw()
             ->json();
     }
 
-    public function storage(Server $server): array
-    {
-        return $this->client($server)
-            ->get('/api/storage')
-            ->throw()
-            ->json();
-    }
-
+    /**
+     * コンテナ一覧の取得
+     */
     public function containers(Server $server): array
     {
         return $this->client($server)

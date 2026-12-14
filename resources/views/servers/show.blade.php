@@ -1,8 +1,11 @@
 @php
+    $system = $resources['system'];
     $cpu = $resources['cpu'];
     $memory = $resources['memory'];
+    $swap = $resources['swap'];
     $storage = $resources['storage'];
     $containers = $resources['containers'];
+
     $number = app(\Illuminate\Support\Number::class);
 @endphp
 
@@ -14,7 +17,7 @@
         <x-lucide-undo-2 class="size-4 text-slate-600" />
         <p class="text-slate-600 text-sm">一覧に戻る</p>
     </a>
-    
+
     <!-- 上部セクション（タイトル＋新規作成ボタン） -->
     <div class="flex justify-between items-center">
         <h1 class="text-2xl font-bold text-slate-600">サーバー詳細</h1>
@@ -47,8 +50,12 @@
         <div class="flex items-center gap-1 py-2">
             <x-lucide-server class="size-6 text-slate-600" />
             <p class="text-xl text-slate-600 font-bold">
-                {{ $server->name }}
+                登録情報
             </p>
+        </div>
+        <div class="flex items-center justify-between border-t border-slate-300 py-2">
+            <p class="text-medium text-slate-600">サーバー名</p>
+            <p class="text-medium text-slate-600">{{ $server->name }}</p>
         </div>
         <div class="flex items-center justify-between border-t border-slate-300 py-2">
             <p class="text-medium text-slate-600">ホスト</p>
@@ -61,6 +68,32 @@
         <div class="flex items-center justify-between border-t border-slate-300 py-2">
             <p class="text-medium text-slate-600">接続状況</p>
             <p class="text-medium text-slate-600">{{ $status ? '接続中' : '未接続' }}</p>
+        </div>
+    </div>
+
+    <!-- SYSTEM -->
+    <div class="px-4 flex flex-col bg-white border border-slate-300 rounded-lg">
+        <div class="flex items-center gap-1 py-2">
+            <x-lucide-monitor class="size-6 text-slate-600" />
+            <p class="text-xl text-slate-600 font-bold">
+                システム
+            </p>
+        </div>
+        <div class="flex items-center justify-between border-t border-slate-300 py-2">
+            <p class="text-medium text-slate-600">ホスト名</p>
+            <p class="text-medium text-slate-600">{{ $system ? $system['hostname'] : '-' }}</p>
+        </div>
+        <div class="flex items-center justify-between border-t border-slate-300 py-2">
+            <p class="text-medium text-slate-600">ＯＳ</p>
+            <p class="text-medium text-slate-600">{{ $system ? $system['os'] : '-' }} </p>
+        </div>
+        <div class="flex items-center justify-between border-t border-slate-300 py-2">
+            <p class="text-medium text-slate-600">カーネル</p>
+            <p class="text-medium text-slate-600">{{ $system ? $system['kernel'] : '-' }}</p>
+        </div>
+        <div class="flex items-center justify-between border-t border-slate-300 py-2">
+            <p class="text-medium text-slate-600">アーキテクチャ</p>
+            <p class="text-medium text-slate-600">{{ $system ? $system['architecture'] : '-' }}</p>
         </div>
     </div>
 
@@ -77,14 +110,17 @@
             <p class="text-medium text-slate-600">{{ $cpu ? $cpu['name'] : '-' }}</p>
         </div>
         <div class="flex items-center justify-between border-t border-slate-300 py-2">
-            <p class="text-medium text-slate-600">合計コア数</p>
+            <p class="text-medium text-slate-600">コア数</p>
             <p class="text-medium text-slate-600">{{ $cpu ? $cpu['cores'].' コア' : '-' }} </p>
         </div>
-        <div class="flex items-center justify-between border-t border-slate-300 pt-2">
-            <p class="text-medium text-slate-600">現在の使用率</p>
-            <p class="text-medium text-slate-600">{{ $cpu ? round($cpu['usage'], 2) . '%' : '-' }}</p>
+        <div class="flex items-center justify-between border-t border-slate-300 py-2">
+            <p class="text-medium text-slate-600">スレッド数</p>
+            <p class="text-medium text-slate-600">{{ $cpu ? $cpu['threads'] . ' スレッド' : '-' }}</p>
         </div>
-        <x-progress-bar :usage="$cpu ? round($cpu['usage'], 1) : 0" class="pb-2" />
+        <div class="flex items-center justify-between border-t border-slate-300 py-2">
+            <p class="text-medium text-slate-600">最大周波数</p>
+            <p class="text-medium text-slate-600">{{ isset($cpu['max_frequency']) ? $number->format($cpu['max_frequency'] / 1e9, precision: 2) . ' GHz' : '-' }}</p>
+        </div>
     </div>
 
     <!-- メモリ -->
@@ -99,18 +135,19 @@
             <p class="text-medium text-slate-600">合計容量</p>
             <p class="text-medium text-slate-600">{{ $memory ? $number->fileSize($memory['total'], precision: 2) : '-' }}</p>
         </div>
-        <div class="flex items-center justify-between border-t border-slate-300 pt-2">
-            <p class="text-medium text-slate-600">現在の使用率</p>
-            <p class="text-medium text-slate-600">{{ $memory ? round($memory['usage'], 2) . '%' : '-' }}</p>
+    </div>
+
+    <!-- スワップ -->
+    <div class="px-4 flex flex-col bg-white border border-slate-300 rounded-lg">
+        <div class="flex items-center gap-1 py-2">
+            <x-lucide-memory-stick class="size-6 text-slate-600" />
+            <p class="text-xl text-slate-600 font-bold">
+                スワップ
+            </p>
         </div>
-        <x-progress-bar :usage="$memory ? round($memory['usage'], 1) : 0" class="pb-2" />
         <div class="flex items-center justify-between border-t border-slate-300 py-2">
-            <p class="text-medium text-slate-600">使用容量</p>
-            <p class="text-medium text-slate-600">{{ $memory ? $number->fileSize($memory['used'], precision: 2) : '-' }}</p>
-        </div>
-        <div class="flex items-center justify-between border-t border-slate-300 py-2">
-            <p class="text-medium text-slate-600">空き容量</p>
-            <p class="text-medium text-slate-600">{{ $memory ? $number->fileSize($memory['total'] - $memory['used'], precision: 2) : '-' }}</p>
+            <p class="text-medium text-slate-600">合計容量</p>
+            <p class="text-medium text-slate-600">{{ $swap ? $number->fileSize($swap['total'], precision: 2) : '-' }}</p>
         </div>
     </div>
 
@@ -125,19 +162,6 @@
         <div class="flex items-center justify-between border-t border-slate-300 py-2">
             <p class="text-medium text-slate-600">合計容量</p>
             <p class="text-medium text-slate-600">{{ $storage ? $number->fileSize($storage['total'], precision: 2) : '-' }}</p>
-        </div>
-        <div class="flex items-center justify-between border-t border-slate-300 pt-2">
-            <p class="text-medium text-slate-600">現在の使用率</p>
-            <p class="text-medium text-slate-600">{{ $storage ? round($storage['usage'], 2) . '%' : '-' }}</p>
-        </div>
-        <x-progress-bar :usage="$storage ? round($storage['usage'], 1) : 0" class="pb-2" />
-        <div class="flex items-center justify-between border-t border-slate-300 py-2">
-            <p class="text-medium text-slate-600">使用容量</p>
-            <p class="text-medium text-slate-600">{{ $storage ? $number->fileSize($storage['used'], precision: 2) : '-' }}</p>
-        </div>
-        <div class="flex items-center justify-between border-t border-slate-300 py-2">
-            <p class="text-medium text-slate-600">空き容量</p>
-            <p class="text-medium text-slate-600">{{ $storage ? $number->fileSize($storage['free'], precision: 2) : '-' }}</p>
         </div>
     </div>
 
