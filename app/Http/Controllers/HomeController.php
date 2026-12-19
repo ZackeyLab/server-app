@@ -3,66 +3,37 @@
 namespace App\Http\Controllers;
 
 use App\Models\Server;
-use Illuminate\Support\Str;
 use App\Services\ServerManagerService;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(Request $request, ServerManagerService $manager): View
-    {
-        $servers = Server::all();
-        $resources = [];
-
-        // 接続可能なサーバーのリソース情報を取得
-        foreach ($servers as $server) {
-
-            if (!$manager->health($server)) {
-                continue;
-            }
-
-            try {
-                $resources[$server->id] = [
-                    ...$manager->status($server),
-                    'containers' => collect($manager->containers($server))
-                        ->where('state', 'running')
-                        ->map(function ($container) {
-                            $name = ltrim($container['names'][0], '/');
-                            $project = $container['labels']['com.docker.compose.project'] ?? null;
-
-                            return [
-                                'id' => $container['id'],
-                                'name' => $project
-                                    ? Str::after($name, $project . '-')
-                                    : $name,
-                                'image' => $container['image'],
-                                'state' => $container['state'],
-                                'project' => $project ?? 'その他',
-                                'ports' => $container['ports'] ?? [],
-                            ];
-                        })
-                        ->sortBy('name')
-                        ->groupBy('project')
-                        ->sortKeys()
-                        ->toArray(),
-                ];
-            } catch (ConnectionException | RequestException $e) {
-                report($e);
-                continue;
-            }
+    public function index(
+        Request $request,
+        ServerManagerService $manager
+    ): View|JsonResponse {
+        if (!$request->boolean('partial')) {
+            return view('home');
         }
 
-        // リソース情報を取得できたサーバーに絞り込む
-        $servers = $servers->whereIn('id', array_keys($resources));
+        $servers = Server::all()->map(function ($server) use ($manager) {
+            try {
+                $status = $manager->status($server);
+            } catch (ConnectionException | RequestException $e) {
+                $status = null;
+            }
 
-        return view(
-            $request->boolean('partial')
-                ? 'partials.server-resources'
-                : 'home',
-            compact('servers', 'resources')
-        );
+            return [
+                'id' => $server->id,
+                'name' => $server->name,
+                'status' => $status,
+            ];
+        });
+
+        return response()->json($servers);
     }
 }

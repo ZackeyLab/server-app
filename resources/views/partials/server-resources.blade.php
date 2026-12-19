@@ -36,7 +36,7 @@
     <div class="p-4 flex flex-col gap-2 bg-white border border-slate-300 rounded-lg">
 
         <!-- サーバー名 + 稼働時間 -->
-        <div class="flex justify-between">
+        <div class="flex justify-between border-b border-slate-300 pb-2">
             <div class="flex items-center gap-2">
                 <x-lucide-server class="size-6 text-slate-600" />
                 <p class="font-bold text-xl">{{ $server->name }}</p>
@@ -88,6 +88,13 @@
 
         </div>
 
+            <x-line-chart
+                history="server.history"
+                first="cpu"
+                second="memory"
+                :max="100"
+            />
+
 
         <!-- ストレージ -->
         <div class="p-2 flex flex-col items-center justify-between  border border-slate-300 rounded-lg">
@@ -107,43 +114,6 @@
             </div>
             <x-progress-bar :usage="$usage($storage)"/>
 
-        </div>
-
-        <!-- コンテナ -->
-        <div class="p-2 flex flex-col gap-2 border border-slate-300 rounded-lg">
-        @forelse ($containers as $project => $items)
-            <div class="flex rounded-lg items-center bg-blue-50">
-                <div class="w-full px-2">
-                    <p class="text-medium text-blue-400 font-bold line-clamp-1">{{ $project }}</p>
-                </div>
-
-                <div class="w-full flex flex-col gap-2 p-2 rounded-lg">
-                    @foreach ($items as $container)
-                        @php
-                            $ports = $container['ports'] ?? [];
-                        @endphp
-
-                        <div class="flex items-center justify-between">
-                            <p class="text-sm text-slate-600 line-clamp-1">
-                                {{ $container['service'] ?? $container['name'] }}
-                            </p>
-
-                            @foreach ($ports as $port)
-                                @if ($port['publicPort'] > 0)
-                                    <span class="text-sm text-slate-600">
-                                        {{ $port['publicPort'] }}
-                                    </span>
-                                @endif
-                            @endforeach
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        @empty
-            <p class="text-medium text-slate-600">
-                コンテナは存在しません
-            </p>
-        @endforelse
         </div>
 
     </div>

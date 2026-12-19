@@ -17,7 +17,7 @@ class UpdateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:50'],
-            'host' => ['required', 'string', 'ipv4', 'max:50'],
+            'host' => ['required', 'string', 'regex:/^[a-zA-Z0-9.-]+$/', 'max:50'],
             'port' => ['required', 'integer', 'min:1', 'max:65535',
                 Rule::unique('servers', 'port')
                     ->where('host', $this->input('host'))
@@ -35,6 +35,7 @@ class UpdateRequest extends FormRequest
             'host.required' => 'ホストは必須です。',
             'host.string' => 'ホストは文字列である必要があります。',
             'host.ipv4' => 'ホストは有効なIPv4アドレスである必要があります。',
+            'host.regex' => 'ホストはIPアドレスまたはホスト名の形式で入力してください。',
             'host.max' => 'ホストは50文字以内で入力してください。',
             'port.required' => 'ポートは必須です。',
             'port.integer' => 'ポートは整数である必要があります。',

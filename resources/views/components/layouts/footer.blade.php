@@ -15,11 +15,16 @@
 
             <a href="{{ route('home') }}">
                 <div class="flex flex-col items-center">
-                    <x-lucide-home class="size-8 text-slate-600" />
+                    <x-lucide-gauge class="size-8 text-slate-600" />
                     <p class="text-slate-600 text-xs font-bold">ホーム  </p>
                 </div>
             </a>
-
+            <a href="{{ route('container.index') }}">
+                <div class="flex flex-col items-center">
+                    <x-lucide-container class="size-8 text-slate-600" />
+                    <p class="text-slate-600 text-xs font-bold">コンテナ</p>
+                </div>
+            </a>
             <a href="{{ route('servers.index') }}">
                 <div class="flex flex-col items-center">
                     <x-lucide-server class="size-8 text-slate-600" />
@@ -27,6 +32,6 @@
                 </div>
             </a>
         </div>
-        
+
     </div>
 </footer>
