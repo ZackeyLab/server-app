@@ -1,12 +1,10 @@
 @props([
-    'variant' => 'border',
-    'type' => 'fill',
+    'variant' => 'surface',
+    'type' => 'soft',
 ])
 
-@php
-
-@endphp
-
-<div>
-
+<div {{ $attributes->class(
+    "variant-{$variant}-{$type} flex flex-col px-4 py-2 rounded-lg overflow-hidden"
+) }}>
+    {{ $slot }}
 </div>

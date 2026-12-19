@@ -1,64 +1,47 @@
 <x-layouts.app title="サーバー一覧">
-<div class="max-w-lg mx-auto flex flex-col gap-4">
 
-    <!-- 上部セクション（タイトル＋新規作成ボタン） -->
-    <div class="flex justify-between items-center">
-        <h1 class="text-2xl font-bold text-slate-600">サーバー一覧</h1>
-        <x-form.button
-            type="button"
-            color="secondary"
-            :href="route('servers.create')"
-        >
-            サーバー登録
-        </x-form.button>
-    </div>
+<!-- 上部セクション（タイトル＋新規作成ボタン） -->
+<x-ui.title title="サーバー一覧" icon="server" size="lg">
+    <x-ui.button :href="route('servers.create')" size="lg">
+        サーバー登録
+    </x-ui.button>
+</x-ui.title>
+
+<div class="w-full max-w-lg mx-auto flex flex-col gap-2">
 
     <!-- サーバー一覧 -->
     @forelse ($servers as $server)
+
         @php
             $status = $statuses[$server->id] ?? false;
         @endphp
 
-        <div class="relative p-4 flex flex-col gap-2 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">
-
-            <!-- 詳細画面へのリンク -->
-            <a
-                href="{{ route('servers.show', $server) }}"
-                class="absolute inset-0 rounded-lg"
-                aria-label="{{ $server->name }}の詳細"
-            ></a>
-
+        <x-ui.frame>
             <!-- サーバー名 -->
-            <div class="flex justify-between items-center">
-                <div class="flex items-center gap-2">
-                    <x-lucide-server class="size-6 text-slate-600" />
-                    <p class="font-bold text-xl">{{ $server->name }}</p>
-                </div>
-            </div>
+            <x-ui.title title="{{ $server->name }}" icon="server">
+                <x-ui.button :href="route('servers.show', $server)" size="sm">
+                    詳細
+                </x-ui.button>
+            </x-ui.title>
 
-            <!-- 接続情報・接続状態 -->
-            <div class="flex justify-between items-center">
-                <p class="text-slate-400">
-                    {{ $server->host }}:{{ $server->port }}
-                </p>
+            <x-ui.divider />
 
-                <div class="flex items-center gap-2">
-                    @if ($status)
-                        <p class="text-green-600">接続中</p>
-                        <x-lucide-wifi class="size-4 text-green-600" />
-                    @else
-                        <p class="text-red-600">接続不明</p>
-                        <x-lucide-wifi-off class="size-4 text-red-600" />
-                    @endif
-                </div>
-            </div>
+            <!-- 接続情報 -->
+            <x-ui.content title="{{ $server->host }}:{{ $server->port }}" class="text-primary-soft">
+                @if ($status)
+                    <p class="text-safe">接続中</p>
+                    <x-lucide-wifi class="size-4 text-safe" />
+                @else
+                    <p class="text-danger">接続不明</p>
+                    <x-lucide-wifi-off class="size-4 text-danger" />
+                @endif
+            </x-ui.content>
+        </x-ui.frame>
 
-        </div>
     @empty
-        <p>サーバーが存在しません</p>
+        <p>サーバーが登録されていません</p>
     @endforelse
 
-
-
 </div>
+
 </x-layouts.app>

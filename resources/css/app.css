@@ -2,59 +2,61 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
-@source inline("variant-{primary,border,muted,accent,safe,caution,danger}-fill");
-@source inline("variant-{primary,border,muted,accent,safe,caution,danger}-soft");
-@source inline("variant-{primary,border,muted,accent,safe,caution,danger}-line");
+@source inline("variant-{primary,secondary,surface,accent,safe,caution,danger}-{fill,soft,line}");
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-@theme inline {
-    --color-base: var(--color-white);
-    --color-border: var(--color-slate-300);
+/* Color Scheme */
+:root { color-scheme: light dark; }
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
 
-    --color-primary: var(--color-slate-600);
-    --color-primary-soft: var(--color-slate-400);
-    --color-primary-bg: var(--color-slate-50);
+
+@theme {
+    --color-surface: light-dark(var(--color-white), var(--color-slate-950));
+    --color-border: light-dark(var(--color-slate-300), var(--color-slate-700));
+
+    --color-primary: light-dark(var(--color-slate-600), var(--color-slate-300));
+    --color-primary-soft: light-dark(var(--color-slate-400), var(--color-slate-500));
+    --color-primary-bg: light-dark(var(--color-slate-50), var(--color-slate-900));
 
     --color-accent: var(--color-blue-400);
-    --color-accent-bg: var(--color-blue-50);
+    --color-accent-bg: light-dark(var(--color-blue-50), var(--color-blue-950));
 
-    --color-safe: var(--color-green-400);
-    --color-safe-bg: var(--color-green-50);
-
-    --color-caution: var(--color-yellow-400);
-    --color-caution-bg: var(--color-yellow-50);
-
-    --color-danger: var(--color-red-400);
-    --color-danger-bg: var(--color-red-50);
+    --color-safe: var(--color-green-600);
+    --color-safe-bg: light-dark(var(--color-green-50), var(--color-green-950));
+    --color-caution: var(--color-yellow-600);
+    --color-caution-bg: light-dark(var(--color-yellow-50), var(--color-yellow-950));
+    --color-danger: var(--color-red-600);
+    --color-danger-bg: light-dark(var(--color-red-50), var(--color-red-950));
 }
 
 
 
 /* Fill */
-@utility variant-primary-fill {@apply bg-primary      text-white;}
-@utility variant-border-fill  {@apply bg-base         text-primary border border-border;}
-@utility variant-muted-fill   {@apply bg-primary-soft text-white;}
-@utility variant-accent-fill  {@apply bg-accent       text-white;}
-@utility variant-safe-fill    {@apply bg-safe         text-white;}
-@utility variant-caution-fill {@apply bg-caution      text-white;}
-@utility variant-danger-fill  {@apply bg-danger       text-white;}
+@utility variant-primary-fill   {@apply bg-primary      text-surface;}
+@utility variant-secondary-fill {@apply bg-primary-soft text-surface;}
+@utility variant-surface-fill   {@apply bg-surface      text-primary border border-border;}
+@utility variant-accent-fill    {@apply bg-accent       text-surface;}
+@utility variant-safe-fill      {@apply bg-safe         text-surface;}
+@utility variant-caution-fill   {@apply bg-caution      text-surface;}
+@utility variant-danger-fill    {@apply bg-danger       text-surface;}
 /* Soft */
-@utility variant-primary-soft {@apply bg-primary-bg text-primary;}
-@utility variant-border-soft  {@apply bg-primary-bg text-primary border border-border;}
-@utility variant-muted-soft   {@apply bg-primary-bg text-primary-soft;}
-@utility variant-accent-soft  {@apply bg-accent-bg  text-accent;}
-@utility variant-safe-soft    {@apply bg-safe-bg    text-safe;}
-@utility variant-caution-soft {@apply bg-caution-bg text-caution;}
-@utility variant-danger-soft  {@apply bg-danger-bg  text-danger;}
+@utility variant-primary-soft   {@apply bg-primary-bg text-primary;}
+@utility variant-secondary-soft {@apply bg-primary-bg text-primary-soft;}
+@utility variant-surface-soft   {@apply bg-surface    text-primary border border-border;}
+@utility variant-accent-soft    {@apply bg-accent-bg  text-accent;}
+@utility variant-safe-soft      {@apply bg-safe-bg    text-safe;}
+@utility variant-caution-soft   {@apply bg-caution-bg text-caution;}
+@utility variant-danger-soft    {@apply bg-danger-bg  text-danger;}
 /* Line */
-@utility variant-primary-line {@apply bg-primary-bg text-primary border border-primary;}
-@utility variant-border-line  {@apply bg-primary-bg text-primary border border-primary;}
-@utility variant-muted-line   {@apply bg-primary-bg text-primary-soft   border border-primary-soft;}
-@utility variant-accent-line  {@apply bg-accent-bg  text-accent         border border-accent;}
-@utility variant-safe-line    {@apply bg-safe-bg    text-safe           border border-safe;}
-@utility variant-caution-line {@apply bg-caution-bg text-caution        border border-caution;}
-@utility variant-danger-line  {@apply bg-danger-bg  text-danger         border border-danger;}
+@utility variant-primary-line   {@apply bg-primary-bg text-primary      border border-primary;}
+@utility variant-secondary-line {@apply bg-primary-bg text-primary-soft border border-primary-soft;}
+@utility variant-surface-line   {@apply bg-surface    text-primary      border border-primary;}
+@utility variant-accent-line    {@apply bg-accent-bg  text-accent       border border-accent;}
+@utility variant-safe-line      {@apply bg-safe-bg    text-safe         border border-safe;}
+@utility variant-caution-line   {@apply bg-caution-bg text-caution      border border-caution;}
+@utility variant-danger-line    {@apply bg-danger-bg  text-danger       border border-danger;}

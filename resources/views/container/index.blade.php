@@ -1,100 +1,71 @@
 <x-layouts.app title="コンテナ一覧">
-    <div class="max-w-lg mx-auto flex flex-col gap-4">
 
-        <!-- タイトル -->
-        <h1 class="text-2xl font-bold text-slate-600">
-            コンテナ情報
-        </h1>
+<!-- 上部セクション（タイトル） -->
+<x-ui.title title="コンテナ一覧" icon="container" size="lg"/>
 
-        @forelse ($servers as $server)
+<div class="w-full max-w-lg mx-auto flex flex-col gap-2">
 
-            <!-- サーバー -->
-            <div class="p-4 flex flex-col gap-2 bg-white border border-slate-300 rounded-lg">
+    <!-- サーバー一覧 -->
+    @forelse ($servers as $server)
+        <x-ui.frame>
+            
+            <!-- サーバー名 -->
+            <x-ui.title title="{{ $server->name }}" icon="server"/>
 
+            <!-- コンテナ -->
+            @if (($containers[$server->id] ?? null) === null)
+                <!-- 接続失敗 -->
+                <x-ui.divider />
+                <p>サーバーに接続できません</p>
+            @else
 
-                <!-- サーバー名 -->
-                <div class="flex justify-between border-b border-slate-300 pb-2">
-                    <div class="flex items-center gap-2">
-                        <x-lucide-server class="size-6 text-slate-600" />
-                        <p class="font-bold text-xl">{{ $server->name }}</p>
-                    </div>
-                    <div class="">
-                    </div>
-                </div>
+                <!-- プロジェクト -->
+                @forelse ($containers[$server->id] as $project => $items)
 
-                @if (($containers[$server->id] ?? null) === null)
-                    <!-- 接続失敗 -->
-                    <p class="text-sm text-slate-400">
-                        サーバーに接続できません
-                    </p>
-                @else
+                    <x-ui.divider />
+                    <x-ui.content title="{{ $project }}"/>
 
-                    <!-- プロジェクト -->
-                    @forelse ($containers[$server->id] as $project => $items)
-                        <div class="flex flex-col gap-2">
+                    <x-ui.frame variant="primary" type="soft">
+                        @foreach ($items as $container)
 
-                            <p class="text-medium text-slate-600 line-clamp-1">
-                                {{ $project }}
-                            </p>
+                            @php
+                                $ports = $container['ports'] ?? [];
+                                $running = $container['state'] === 'running';
+                            @endphp
 
-                            <div class="px-4 py-2 flex flex-col gap-2 bg-slate-50 rounded-lg">
-
-                                @foreach ($items as $container)
-                                    @php
-                                        $ports = $container['ports'] ?? [];
-                                        $running = $container['state'] === 'running';
-                                    @endphp
-
-                                    <div class="flex items-center justify-between gap-2">
-
-                                        <div @class([
-                                            'flex items-center gap-1 min-w-0',
-                                            'text-green-600' => $running,
-                                            'text-slate-400' => !$running,
-                                        ])>
-                                            @if ($running)
-                                                <x-lucide-circle-play class="size-4 shrink-0" />
-                                            @else
-                                                <x-lucide-circle-stop class="size-4 shrink-0" />
-                                            @endif
-
-                                            <p class="text-sm truncate">
-                                                {{ $container['service'] ?? $container['name'] }}
-                                            </p>
-                                        </div>
-
-                                        @if ($running)
-                                            <div class="flex items-center gap-2">
-                                                @foreach ($ports as $port)
-                                                    @if ($port['publicPort'] > 0)
-                                                        <span class="text-sm text-green-600">
-                                                            {{ $port['publicPort'] }}
-                                                        </span>
-                                                    @endif
-                                                @endforeach
-                                            </div>
+                            <x-ui.content
+                                size="sm"
+                                :class="$running ? 'text-safe' : 'text-primary-soft'"
+                                :icon="$running ? 'circle-play' : 'circle-stop'"
+                                :title="$container['service'] ?? $container['name']"
+                            >
+                                @if ($running)
+                                    @foreach ($ports as $port)
+                                        @if ($port['publicPort'] > 0)
+                                            <span>{{ $port['publicPort'] }}</span>
                                         @endif
+                                    @endforeach
+                                @endif
+                            </x-ui.content>
 
-                                    </div>
-                                @endforeach
+                            @unless ($loop->last)
+                                <x-ui.divider />
+                            @endunless
 
-                            </div>
-                        </div>
-                    @empty
-                        <p class="py-2 border-t border-slate-300 text-medium text-slate-600">
-                            コンテナはありません
-                        </p>
-                    @endforelse
+                        @endforeach
+                    </x-ui.frame>
 
-                @endif
+                @empty
+                    <x-ui.divider />
+                    <p>コンテナはありません</p>
+                @endforelse
 
-            </div>
+            @endif
 
-        @empty
-            <p class="text-slate-600">
-                サーバーが登録されていません
-            </p>
-        @endforelse
+        </x-ui.frame>
+    @empty
+        <p>サーバーが登録されていません</p>
+    @endforelse
 
-    </div>
+</div>
 </x-layouts.app>

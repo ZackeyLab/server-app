@@ -9,11 +9,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-dvh flex flex-col bg-slate-50 text-slate-600">
+<body class="min-h-dvh flex flex-col bg-primary-bg text-primary">
 
     <x-layouts.header />
 
-    <main class="w-full max-w-7xl mx-auto p-4 flex-1">
+    <main class="w-full max-w-7xl mx-auto p-4 flex-1 flex flex-col gap-4">
         <x-layouts.alert />
         {{ $slot }}
     </main>
