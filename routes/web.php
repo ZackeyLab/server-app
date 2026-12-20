@@ -19,8 +19,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     // ホームページのルート
     Route::get('/', [HomeController::class, 'index'])->name('home');
+    Route::get('/servers/{server}/metrics', [HomeController::class, 'metrics'])->name('servers.metrics');
     // サーバーリソースのルート
     Route::resource('servers', ServerController::class);
     // コンテナ
     Route::get('/container', [ContainerController::class,'index'])->name('container.index');
+
 });

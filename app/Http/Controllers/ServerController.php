@@ -31,7 +31,6 @@ class ServerController extends Controller
             'memory' => null,
             'swap' => null,
             'storage' => null,
-            'containers' => [],
         ];
 
         // システム構成情報を取得
@@ -40,32 +39,6 @@ class ServerController extends Controller
                 $resources,
                 $manager->system($server),
             );
-        } catch (ConnectionException | RequestException $e) {
-            report($e);
-        }
-
-        // コンテナ情報を取得
-        try {
-            $resources['containers'] = collect($manager->containers($server))
-                ->map(function ($container) {
-                    $name = ltrim($container['names'][0], '/');
-                    $project = $container['labels']['com.docker.compose.project'] ?? null;
-
-                    return [
-                        'id' => $container['id'],
-                        'name' => $project
-                            ? Str::after($name, $project . '-')
-                            : $name,
-                        'image' => $container['image'],
-                        'state' => $container['state'],
-                        'project' => $project ?? 'その他',
-                        'ports' => $container['ports'] ?? [],
-                    ];
-                })
-                ->sortBy('name')
-                ->groupBy('project')
-                ->sortKeys()
-                ->toArray();
         } catch (ConnectionException | RequestException $e) {
             report($e);
         }

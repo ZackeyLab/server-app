@@ -4,36 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Server;
 use App\Services\ServerManagerService;
-use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(
-        Request $request,
-        ServerManagerService $manager
-    ): View|JsonResponse {
-        if (!$request->boolean('partial')) {
-            return view('home');
-        }
+    public function index(): View
+    {
+        $servers = Server::all();
 
-        $servers = Server::all()->map(function ($server) use ($manager) {
-            try {
-                $status = $manager->status($server);
-            } catch (ConnectionException | RequestException $e) {
-                $status = null;
-            }
+        return view('home', compact('servers'));
+    }
 
-            return [
-                'id' => $server->id,
-                'name' => $server->name,
-                'status' => $status,
-            ];
-        });
-
-        return response()->json($servers);
+    public function metrics(Server $server, ServerManagerService $manager): JsonResponse
+    {
+        return response()->json([
+            $manager->status($server)
+        ]);
     }
 }
