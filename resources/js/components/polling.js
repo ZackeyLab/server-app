@@ -1,5 +1,6 @@
-export default (url, interval = 0) => ({
+export default (url, interval = 0, limit = 0) => ({
     data: null,
+    records: [],
     loading: false,
     error: false,
     timer: null,
@@ -31,7 +32,17 @@ export default (url, interval = 0) => ({
                 throw new Error(`HTTP ${response.status}`);
             }
 
-            this.data = await response.json();
+            const result = await response.json();
+
+            this.data = result;
+
+            if (limit > 0) {
+                this.records.push(result);
+
+                if (this.records.length > limit) {
+                    this.records.shift();
+                }
+            }
         } catch (error) {
             this.error = true;
             this.data = null;
