@@ -1,24 +1,39 @@
 # ServerApp
 
-ServerManagerと連携し、複数のサーバーの稼働状況やリソース情報を一元管理するWebアプリケーションです。
+ZackeyLabのサーバー、Dockerコンテナ、共通ユーザーを一元管理するWebアプリケーションです。
 
 ## 主な機能
 
 - サーバーの登録・編集・削除
 - サーバーの接続状態の確認
+- システム情報の表示
 - CPU・メモリ・ストレージ使用率の表示
+- ネットワーク通信速度の表示
 - Dockerコンテナの稼働状況の確認
 - Docker Composeプロジェクト単位でのコンテナ表示
-- ホーム（稼働状況確認画面）は1秒間隔での自動更新
-- ユーザー認証（adminのみログイン可能）
+- ダッシュボードの自動更新
+- 共通ユーザーの管理
+- プロフィールの管理
+- 管理者認証
 
 ## システム構成
 
-ServerAppから各サーバー上のServerManagerへHTTP通信を行い、リソース情報を取得します。
-
-- **ServerApp**：管理画面
+- **ServerApp**：サーバー・共通ユーザー管理
 - **ServerManager**：サーバー情報取得API
-- **DatabaseServer**：データベース
+- **DatabaseServer**：データベース管理
+- **StorageServer**：プロフィール画像などのファイル管理
+
+ServerManagerとのHTTP通信により、各サーバーの稼働状況やリソース情報を取得します。
+
+共通ユーザー情報はDatabaseServerに保存し、
+プロフィール画像はStorageServerに保存します。
+他のアプリケーションからもこれらの情報を参照できます。
+
+## ポート
+
+| サービス | ポート |
+| --- | --- |
+| ServerApp | 8000 |
 
 ## 起動方法
 
@@ -52,11 +67,10 @@ docker compose exec app php artisan migrate --seed
 http://localhost:8000
 ```
 
-※ 本番環境では、設定したIPアドレスまたはドメインからアクセスしてください。
-
 ## 注意事項
 
-- DatabaseServerおよびServerManagerが別途必要です。
-- DatabaseServerに対象のデータベースを事前に作成してください。
-- ServerAppとServerManagerで共通のAPIキーを設定してください。
-- 本番環境では環境変数や認証情報を適切に設定してください。
+- DatabaseServer、StorageServer、ServerManagerが別途必要です。
+- 対象のデータベースを事前に作成してください。
+- 対象のストレージバケットを事前に作成してください。
+- ServerManagerと共通のAPIキーを設定してください。
+- 本番環境では認証情報を適切に管理してください。
