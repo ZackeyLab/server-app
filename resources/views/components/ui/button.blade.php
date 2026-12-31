@@ -1,6 +1,6 @@
 @props([
-    'variant' => 'surface',
-    'size' => 'sm',
+    'variant' => 'primary',
+    'size' => 'lg',
     'href' => null,
 ])
 
@@ -8,7 +8,7 @@
     $sizeClass = match ($size) {
         'sm' => 'px-3 py-0.5 text-sm',
         'lg' => 'px-3 py-1 text-base',
-        default => 'px-3 py-0.5 text-sm',
+        default => 'px-3 py-1 text-base',
     };
     $buttonClass = "variant-{$variant}-fill font-bold inline-flex items-center justify-center gap-2 {$sizeClass} rounded-lg cursor-pointer";
 @endphp

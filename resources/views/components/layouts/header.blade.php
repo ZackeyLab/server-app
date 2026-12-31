@@ -1,5 +1,5 @@
 <header class="sticky top-0 z-1000 bg-surface text-primary border-b border-border p-4">
-    <div class="w-full max-w-7xl mx-auto flex items-center justify-between">
+    <div class="w-full max-w-7xl mx-auto flex items-center justify-between gap-2">
 
         {{-- ロゴ --}}
         <a href="{{ url('/') }}" class="flex gap-2 items-center justify-center">
@@ -13,23 +13,57 @@
             </p>
         </a>
 
-        {{-- ユーザー情報 --}}
-        <div class="flex items-center gap-4">
-            @auth
-                <div class="flex items-center gap-1">
-                    <x-lucide-circle-user-round class="size-4" />
-                    <p>{{ auth()->user()->name }}</p>
-                </div>
+        
+        <div class="flex items-center">
 
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <x-ui.button variant="secondary" type="submit" aria-label="ログアウト">
-                        <x-lucide-log-out class="size-6" />
-                    </x-ui.button>
-                </form>
+            {{-- ナビゲーション --}}
+            <x-layouts.nav class="hidden mobile:flex border-r border-border pr-4 mr-4" />
+
+            {{-- ユーザー情報 --}}
+            @auth
+                @php
+                    $user = auth()->user();
+                    $profile = $user->profile;
+                @endphp
+                <div x-data="{ open: false }" class="relative">
+                    <button
+                        type="button"
+                        @click="open = !open"
+                        class="flex items-center"
+                    >
+                        @if ($profile?->url())
+                            <img
+                                src="{{ $profile->url() }}"
+                                alt="{{ $user->name }}"
+                                class="size-8 object-cover rounded-full border border-border"
+                            >
+                        @else
+                            <x-lucide-circle-user-round class="size-8" />
+                        @endif
+                    </button>
+                    <div
+                        x-show="open"
+                        x-cloak
+                        @click.outside="open = false"
+                        class="absolute right-0 top-full z-50 min-w-48 variant-surface-fill rounded-lg flex flex-col gap-2 px-4 py-2"
+                    >
+                        <p>{{ $user->name }}</p>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+
+                            <button
+                                type="submit"
+                                class="w-full flex justify-center items-center gap-2 px-3 py-1 variant-primary-fill rounded-lg"
+                            >
+                                <x-lucide-log-out class="size-4" />
+                                ログアウト
+                            </button>
+                        </form>
+                    </div>
+                </div>
             @else
-                <x-ui.button variant="primary" :href="route('login')" aria-label="ログイン">
-                    <x-lucide-log-in class="size-6" />
+                <x-ui.button :href="route('login')" variant="surface">
+                    ログイン
                 </x-ui.button>
             @endauth
         </div>

@@ -1,22 +1,12 @@
 @props([
-    'title' => '',
-    'size' => 'lg',
+    'title',
 ])
 
-@php
-    $sizeClass = match ($size) {
-        'sm' => 'text-sm',
-        'lg' => 'text-base',
-        default => 'text-base',
-    };
-
-@endphp
-
-<div {{ $attributes->class(
-    "flex items-center justify-between {$sizeClass}"
-) }}>
-    <p>{{ $title }}</p>
-    <div class="flex items-center gap-2">
+<div class="flex flex-col min-w-0">
+    <span class="text-sm text-primary-soft">
+        {{ $title }}
+    </span>
+    <div {{ $attributes->class('text-base text-primary') }}>
         {{ $slot }}
     </div>
 </div>

@@ -6,9 +6,9 @@
     'placeholder' => '',
 ])
 
-<div>
+<div class="flex flex-col">
     <label for="{{ $name }}"
-        class="mb-1 block text-sm text-slate-600">
+        class="block text-sm text-primary-soft">
         {{ $label }}
     </label>
 
@@ -19,12 +19,12 @@
         value="{{ old($name, $value ?? request($name)) }}"
         placeholder="{{ $placeholder }}"
         {{ $attributes->merge([
-            'class' => 'w-full px-3 py-1 rounded-lg border border-slate-300 text-medium'
+            'class' => 'w-full px-3 py-1 rounded-lg border border-border text-base'
         ]) }}
     >
     {{-- エラー --}}
     @error($name)
-        <p class="mt-1 text-sm text-red-600">
+        <p class="text-sm text-danger">
             {{ $message }}
         </p>
     @enderror

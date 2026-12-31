@@ -14,7 +14,6 @@ return new class extends Migration
             $table->string('host');
             $table->unsignedSmallInteger('port')->default(9000);
             $table->timestamps();
-
             $table->unique(['host', 'port']);
         });
     }
