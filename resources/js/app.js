@@ -1,5 +1,5 @@
 import Alpine from 'alpinejs';
-import polling from './components/polling';
+import polling from './polling';
 import dashboard from './dashboard';
 
 window.Alpine = Alpine;

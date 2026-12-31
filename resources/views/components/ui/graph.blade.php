@@ -37,7 +37,7 @@
     <svg
         viewBox="0 0 300 100"
         preserveAspectRatio="none"
-        class="w-full h-24 border-y border-border "
+        class="w-full h-20 border-y border-border "
     >
         @for ($i = 1; $i < 4; $i++)
             <line
@@ -57,7 +57,7 @@
             stroke="currentColor"
             stroke-width="1.5"
             vector-effect="non-scaling-stroke"
-            class="text-accent"
+            class="text-safe"
         />
 
         <polyline
@@ -66,7 +66,7 @@
             stroke="currentColor"
             stroke-width="1.5"
             vector-effect="non-scaling-stroke"
-            class="text-safe"
+            class="text-caution"
         />
     </svg>
 </div>

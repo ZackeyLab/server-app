@@ -1,26 +1,16 @@
 export default (url, interval = 0, limit = 0) => ({
     data: null,
     records: [],
-    loading: false,
+    loading: true,
     error: false,
     timer: null,
+    stopped: false,
 
     init() {
-        this.refresh();
-
-        if (interval > 0) {
-            this.timer = setInterval(() => {
-                this.refresh();
-            }, interval);
-        }
+        this.fetchData();
     },
 
-    async refresh() {
-        if (this.loading) return;
-
-        this.loading = true;
-        this.error = false;
-
+    async fetchData() {
         try {
             const response = await fetch(url, {
                 headers: {
@@ -29,29 +19,37 @@ export default (url, interval = 0, limit = 0) => ({
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
+                throw new Error('Request failed');
             }
 
-            const result = await response.json();
-
-            this.data = result;
+            this.data = await response.json();
+            this.error = false;
 
             if (limit > 0) {
-                this.records.push(result);
+                this.records.push(this.data);
 
                 if (this.records.length > limit) {
                     this.records.shift();
                 }
             }
-        } catch (error) {
+
+        } catch {
             this.error = true;
-            this.data = null;
+
         } finally {
             this.loading = false;
+
+            if (interval > 0 && !this.stopped) {
+                this.timer = setTimeout(
+                    () => this.fetchData(),
+                    interval
+                );
+            }
         }
     },
 
     destroy() {
-        clearInterval(this.timer);
+        this.stopped = true;
+        clearTimeout(this.timer);
     },
 });

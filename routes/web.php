@@ -21,7 +21,6 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     // ホームページのルート
     Route::get('/', [HomeController::class, 'index'])->name('home');
-    Route::get('/servers/{server}/metrics', [HomeController::class, 'metrics'])->name('servers.metrics');
 
     // ユーザー関連のルート
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
@@ -29,13 +28,18 @@ Route::middleware('auth')->group(function () {
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
     Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
-    // プロフィール関連のルート
     Route::patch('/profile/{user}', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/profile/{profile}/file', [ProfileController::class, 'file'])->name('profile.file');
 
     // サーバー関連のルート
-    Route::resource('servers', ServerController::class);
-    // コンテナ
-    Route::get('/container', [ContainerController::class,'index'])->name('container.index');
+    Route::get('servers', [ServerController::class, 'index'])->name('servers.index');
+    Route::get('/servers/{server}', [ServerController::class, 'show'])->name('servers.show');
+    Route::post('/servers', [ServerController::class, 'store'])->name('servers.store');
+    Route::put('/servers/{server}', [ServerController::class, 'update'])->name('servers.update');
+    Route::delete('/servers/{server}', [ServerController::class, 'destroy'])->name('servers.destroy');
+    Route::get('/servers/{server}/health', [ServerController::class, 'health'])->name('servers.health');
+    Route::get('/servers/{server}/system', [ServerController::class, 'system'])->name('servers.system');
+    Route::get('/servers/{server}/containers', [ServerController::class, 'containers'])->name('servers.containers');
+    Route::get('/servers/{server}/metrics', [ServerController::class, 'metrics'])->name('servers.metrics');
 
 });

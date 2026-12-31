@@ -2,7 +2,6 @@
     $items = [
         ['label' => 'ホーム', 'route' => 'home', 'icon' => 'home'],
         ['label' => 'ユーザー', 'route' => 'users.index', 'icon' => 'users'],
-        ['label' => 'コンテナ', 'route' => 'container.index', 'icon' => 'container'],
         ['label' => 'サーバー', 'route' => 'servers.index', 'icon' => 'server'],
     ];
 @endphp

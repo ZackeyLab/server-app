@@ -1,109 +1,177 @@
-@php
-    $system = $resources['system'];
-    $cpu = $resources['cpu'];
-    $memory = $resources['memory'];
-    $swap = $resources['swap'];
-    $storage = $resources['storage'];
-    $number = app(\Illuminate\Support\Number::class);
-@endphp
-
 <x-layouts.app title="サーバー詳細">
 
-<!-- 一覧に戻るリンク -->
-<a href="{{ route('servers.index') }}" class="flex items-center gap-2">
-    <x-lucide-undo-2 class="size-4 text-primary" />
-    <p class="text-primary text-sm">一覧に戻る</p>
-</a>
+{{-- ======================================== --}}
+{{-- Top --}}
+{{-- ======================================== --}}
+<x-slot:top>
+    <a href="{{ route('servers.index') }}" 
+        class="flex justify-center items-center gap-2 text-primary-soft mr-auto">
+        <x-lucide-chevron-left class="size-4" />
+        <p>一覧に戻る</p>
+    </a>
+    <x-ui.title title="サーバー詳細" icon="server" size="lg"/>
 
-<!-- 上部セクション（タイトル＋新規作成ボタン） -->
-<x-ui.title title="サーバー詳細" icon="server" size="lg"/>
+</x-slot>
+{{-- ======================================== --}}
+{{-- Side --}}
+{{-- ======================================== --}}
+<x-slot:side>
 
-<div class="w-full max-w-lg mx-auto flex flex-col gap-2">
-
-    <!-- 登録情報 -->
-    <x-ui.frame>
-        <x-ui.title title="登録情報" icon="info">
-            <x-ui.button :href="route('servers.edit', $server)" size="sm">
-                編集
-            </x-ui.button>
-        </x-ui.title>
-        <x-ui.divider />
-        <x-ui.content title="サーバー名">{{ $server->name }}</x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="ホスト">{{ $server->host }}</x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="ポート">{{ $server->port }}</x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="接続状況">
-            @if ($status)
-                <p class="text-safe">接続中</p>
-                <x-lucide-wifi class="size-4 text-safe" />
-            @else
-                <p class="text-danger">接続不明</p>
-                <x-lucide-wifi-off class="size-4 text-danger" />
-            @endif
-        </x-ui.content>
-    </x-ui.frame>
-
-    <!-- システム -->
-    <x-ui.frame>
-        <x-ui.title title="システム" icon="monitor"/>
-        <x-ui.divider />
-        <x-ui.content title="ホスト名">{{ $system ? $system['hostname'] : '-' }}</x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="OS">{{ $system ? $system['os'] : '-' }}</x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="カーネル">{{ $system ? $system['kernel'] : '-' }}</x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="アーキテクチャ">{{ $system ? $system['architecture'] : '-' }}</x-ui.content>
-    </x-ui.frame>
-
-    <!-- CPU-->
-    <x-ui.frame>
-        <x-ui.title title="CPU" icon="cpu"/>
-        <x-ui.divider />
-        <x-ui.content title="モデル">{{ $cpu ? $cpu['name'] : '-' }}</x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="コア数">{{ $cpu ? $cpu['cores'] . ' コア' : '-' }}</x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="スレッド数">{{ $cpu ? $cpu['threads'] . ' スレッド' : '-' }}</x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="クロック周波数">
-            {{ isset($cpu['max_frequency']) ? $number->format($cpu['max_frequency'] / 1e9, precision: 2) . ' GHz' : '-' }}
-        </x-ui.content>
-    </x-ui.frame>
-
-    <!-- Memory/storage-->
-    <x-ui.frame>
-        <x-ui.title title="メモリ/ストレージ" icon="database"/>
-        <x-ui.divider />
-        <x-ui.content title="メモリ容量">
-            {{ $memory ? $number->fileSize($memory['total'], precision: 2) : '-' }}
-        </x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="スワップ容量">
-            {{ $swap ? $number->fileSize($swap['total'], precision: 2) : '-' }}
-        </x-ui.content>
-        <x-ui.divider />
-        <x-ui.content title="ストレージ容量">
-            {{ $storage ? $number->fileSize($storage['total'], precision: 2) : '-' }}
-        </x-ui.content>
-    </x-ui.frame>
-
-    <!-- サーバー削除フォーム -->
-    <div class="flex justify-end">
-        <form
-            action="{{ route('servers.destroy', $server) }}"
+    <!-- 更新操作 -->
+    <x-ui.frame mobile>
+        <x-ui.title title="サーバー情報" size="md" icon="info" />
+        <form action="{{ route('servers.update', $server) }}" 
             method="POST"
-            onsubmit="return confirm('このサーバーを削除しますか？')"
+            class="flex flex-col gap-2"
+            onsubmit="return confirm('更新してもよろしいですか？')"
+        >
+            @csrf
+            @method('PUT')
+            <x-form.input
+                name="name"
+                label="サーバー名"
+                :value="$server->name"
+            />
+            <x-form.input
+                name="host"
+                label="ホスト"
+                :value="$server->host"
+            />
+            <x-form.input
+                name="port"
+                label="ポート"
+                type="number"
+                :value="$server->port"
+            />
+            <x-form.button variant="primary">更新する</x-form.button>
+        </form>
+    </x-ui.frame>
+
+    <!-- サーバー削除操作 -->
+    <x-ui.frame mobile>
+        <x-ui.title title="サーバーの削除" size="md" icon="trash"/>
+        <form action="{{ route('servers.destroy', $server) }}"
+            method="POST"
+            class="flex flex-col gap-2"
+            onsubmit="return confirm('削除してもよろしいですか？')"
         >
             @csrf
             @method('DELETE')
-            <x-ui.button type="submit" variant="danger" size="lg">
-                登録削除
-            </x-ui.button>
+            <x-form.button variant="danger">削除する</x-form.button>
         </form>
-    </div>
+        <p class="text-sm text-primary-soft">削除すると元に戻せません。</p>
+    </x-ui.frame>
 
-</div>
+</x-slot>
+{{-- ======================================== --}}
+{{-- Main --}}
+{{-- ======================================== --}}
+
+{{-- システム --}}
+<x-ui.frame mobile x-data="polling('{{ route('servers.system', $server) }}', 0)">
+    <x-ui.title title="システム" size="md" icon="monitor" />
+
+    <x-ui.content title="ホスト名">
+        <span x-text="data?.system?.hostname ?? '-'"></span>
+    </x-ui.content>
+
+    <x-ui.content title="OS">
+        <span x-text="data?.system?.os ?? '-'"></span>
+    </x-ui.content>
+
+    <x-ui.content title="カーネル">
+        <span x-text="data?.system?.kernel ?? '-'"></span>
+    </x-ui.content>
+
+    <x-ui.content title="アーキテクチャ">
+        <span x-text="data?.system?.architecture ?? '-'"></span>
+    </x-ui.content>
+</x-ui.frame>
+
+{{-- CPU --}}
+<x-ui.frame mobile x-data="polling('{{ route('servers.system', $server) }}', 0)">
+    <x-ui.title title="CPU" size="md" icon="cpu" />
+
+    <x-ui.content title="モデル">
+        <span x-text="data?.cpu?.name ?? '-'"></span>
+    </x-ui.content>
+
+    <x-ui.content title="コア数">
+        <span x-text="data?.cpu?.cores != null ? data.cpu.cores + ' コア' : '-'"></span>
+    </x-ui.content>
+
+    <x-ui.content title="スレッド数">
+        <span x-text="data?.cpu?.threads != null ? data.cpu.threads + ' スレッド' : '-'"></span>
+    </x-ui.content>
+
+    <x-ui.content title="クロック周波数">
+        <span x-text="data?.cpu?.max_frequency != null ? (data.cpu.max_frequency / 1e9).toFixed(2) + ' GHz' : '-'"></span>
+    </x-ui.content>
+</x-ui.frame>
+
+{{-- メモリ / ストレージ --}}
+<x-ui.frame mobile x-data="polling('{{ route('servers.system', $server) }}', 0)">
+    <x-ui.title title="メモリ/ストレージ" size="md" icon="database" />
+
+    <x-ui.content title="メモリ容量">
+        <span x-text="data?.memory?.total != null ? (data.memory.total / 1024 ** 3).toFixed(2) + ' GiB' : '-'"></span>
+    </x-ui.content>
+
+    <x-ui.content title="スワップ容量">
+        <span x-text="data?.swap?.total != null  ? (data.swap.total / 1024 ** 3).toFixed(2) + ' GiB' : '-'"></span>
+    </x-ui.content>
+
+    <x-ui.content title="ストレージ容量">
+        <span x-text="data?.storage?.total != null ? (data.storage.total / 1024 ** 3).toFixed(2) + ' GiB' : '-'"></span>
+    </x-ui.content>
+</x-ui.frame>
+
+{{-- コンテナ --}}
+<x-ui.frame mobile x-data="polling('{{ route('servers.containers', $server) }}', 0)">
+    <x-ui.title title="コンテナ" size="md" icon="container" />
+
+    {{-- 読み込み中 --}}
+    <div x-show="loading" class="flex items-center justify-center gap-2 p-4">
+        <x-lucide-loader-circle class="size-4 animate-spin" />
+        <p>取得中</p>
+    </div>
+    {{-- 接続エラー --}}
+    <p x-show="!loading && error" x-cloak class="text-danger">
+        コンテナ情報を取得できませんでした。
+    </p>
+    {{-- コンテナなし --}}
+    <p x-show="!loading && !error && Object.keys(data ?? {}).length === 0" x-cloak>
+        コンテナが存在しません。
+    </p>
+
+    {{-- プロジェクト一覧 --}}
+    <template x-for="(containers, project) in data ?? {}" :key="project">
+        <x-ui.frame variant="primary" type="soft">
+
+            {{-- プロジェクト名 --}}
+            <p class="font-bold shrink-0 truncate" x-text="project"></p>
+
+            {{-- コンテナ一覧 --}}
+            <template x-for="container in containers" :key="container.id">
+                <x-ui.frame variant="surface" type="soft">
+                    <div class="flex items-center justify-between gap-2 shrink-0">
+                        <p class="font-medium truncate" x-text="container.name"></p>
+                        <span
+                            class="text-sm shrink-0"
+                            :class="container.state === 'running'
+                                ? 'text-safe' : 'text-primary-soft'"
+                            x-text="container.state === 'running' ? '稼働中' : '停止中'"
+                        ></span>
+                    </div>
+                    <p class="text-xs text-primary-soft truncate" x-text="container.image"></p>
+                </x-ui.frame>
+            </template>
+
+        </x-ui.frame>
+    </template>
+</x-ui.frame>
+
+{{-- ======================================== --}}
+{{-- ここまで --}}
+{{-- ======================================== --}}
 </x-layouts.app>
