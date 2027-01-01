@@ -3,7 +3,7 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
-@source inline("variant-{primary,surface,safe,caution,danger}-{fill,soft,line}");
+@source inline("variant-{primary,accent,surface,safe,caution,danger}-{fill,soft,line}");
 
 /* レスポンシブ */
 @theme {
@@ -14,20 +14,23 @@
 }
 
 /* Fill */
-@utility variant-primary-fill {@apply bg-primary-soft text-surface;}
-@utility variant-surface-fill {@apply bg-surface      text-primary border border-border;}
-@utility variant-safe-fill    {@apply bg-safe-soft    text-surface;}
-@utility variant-caution-fill {@apply bg-caution-soft text-surface;}
-@utility variant-danger-fill  {@apply bg-danger-soft  text-surface;}
+@utility variant-primary-fill   {@apply bg-primary text-surface;}
+@utility variant-accent-fill    {@apply bg-accent  text-surface;}
+@utility variant-surface-fill   {@apply bg-surface text-primary border border-border;}
+@utility variant-safe-fill      {@apply bg-safe    text-surface;}
+@utility variant-caution-fill   {@apply bg-caution text-surface;}
+@utility variant-danger-fill    {@apply bg-danger  text-surface;}
 /* Soft */
-@utility variant-primary-soft {@apply bg-primary-bg text-primary;}
-@utility variant-surface-soft {@apply bg-surface    text-primary;}
-@utility variant-safe-soft    {@apply bg-safe-bg    text-safe;}
-@utility variant-caution-soft {@apply bg-caution-bg text-caution;}
-@utility variant-danger-soft  {@apply bg-danger-bg  text-danger;}
+@utility variant-primary-soft   {@apply bg-primary-bg text-primary;}
+@utility variant-accent-soft    {@apply bg-accent-bg  text-accent;}
+@utility variant-surface-soft   {@apply bg-surface    text-primary;}
+@utility variant-safe-soft      {@apply bg-safe-bg    text-safe;}
+@utility variant-caution-soft   {@apply bg-caution-bg text-caution;}
+@utility variant-danger-soft    {@apply bg-danger-bg  text-danger;}
 /* Line */
-@utility variant-primary-line {@apply bg-primary-bg text-primary border border-primary;}
-@utility variant-surface-line {@apply bg-surface    text-primary border border-border;}
-@utility variant-safe-line    {@apply bg-safe-bg    text-safe    border border-safe;}
-@utility variant-caution-line {@apply bg-caution-bg text-caution border border-caution;}
-@utility variant-danger-line  {@apply bg-danger-bg  text-danger  border border-danger;}
+@utility variant-primary-line   {@apply bg-primary-bg text-primary border border-primary;}
+@utility variant-accent-line    {@apply bg-accent-bg  text-accent  border border-accent;}
+@utility variant-surface-line   {@apply bg-surface    text-primary border border-border;}
+@utility variant-safe-line      {@apply bg-safe-bg    text-safe    border border-safe;}
+@utility variant-caution-line   {@apply bg-caution-bg text-caution border border-caution;}
+@utility variant-danger-line    {@apply bg-danger-bg  text-danger  border border-danger;}

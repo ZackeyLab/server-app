@@ -57,7 +57,7 @@
             stroke="currentColor"
             stroke-width="1.5"
             vector-effect="non-scaling-stroke"
-            class="text-safe"
+            class="text-accent"
         />
 
         <polyline
@@ -66,7 +66,7 @@
             stroke="currentColor"
             stroke-width="1.5"
             vector-effect="non-scaling-stroke"
-            class="text-caution"
+            class="text-safe"
         />
     </svg>
 </div>

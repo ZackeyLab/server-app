@@ -29,9 +29,9 @@
 
             @class([
                 'flex flex-1 mobile:flex-none flex-col mobile:flex-row items-center justify-center gap-1 px-2 py-1.5 rounded-lg',
-                'variant-primary-soft mobile:variant-primary-fill' => $active,
-                'text-primary'      => $enabled && !$active,
-                'text-primary-soft' => !$enabled,
+                'variant-accent-soft mobile:variant-accent-fill' => $active,
+                'text-accent-bg mobile:text-accent' => $enabled && !$active,
+                'text-primary-soft mobile:text-primary-soft' => !$enabled,
             ])
         >
             <x-dynamic-component :component="'lucide-' . $item['icon']" class="size-8 mobile:size-4 shrink-0" />

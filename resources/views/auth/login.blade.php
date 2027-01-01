@@ -21,11 +21,11 @@
                 class="w-32 h-32 object-contain"
             >
 
-            <h1 class="text-4xl font-bold text-primary">
+            <h1 class="text-4xl font-bold text-accent">
                 {{ config('app.name') }}
             </h1>
         </div>
-        
+
         <!-- ログインフォーム -->
         <div class="w-full bg-white rounded-xl border border-border p-8">
             <form method="POST" action="{{ route('login') }}">
@@ -48,7 +48,7 @@
                             type="checkbox"
                             name="remember"
                             value="1"
-                            class="size-4 accent-primary-soft"
+                            class="size-4 accent-accent-soft"
                             @checked(old('remember'))
                         />
                         <span class="text-sm">ログイン状態を保持する</span>
@@ -73,7 +73,7 @@
             </p>
         </div>
 
-        
+
     </main>
 
 </body>

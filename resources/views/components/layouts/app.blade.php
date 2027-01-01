@@ -48,9 +48,9 @@
 
     {{-- モバイルナビ --}}
     <div class="w-full h-20 shrink-0 mobile:hidden">
-        <x-layouts.nav class="fixed inset-x-0 bottom-0 z-30 h-20 flex  bg-primary-soft p-2" />
+        <x-layouts.nav class="fixed inset-x-0 bottom-0 z-30 h-20 flex  bg-accent p-2" />
     </div>
-    
+
 </body>
 
 </html>

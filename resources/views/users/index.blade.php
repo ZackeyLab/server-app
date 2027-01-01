@@ -27,7 +27,7 @@
                 <x-form.input name="email" label="メールアドレス" />
                 <x-form.input name="password" label="パスワード" type="password" />
                 <x-form.input name="password_confirmation" label="パスワード確認" type="password" />
-                <x-form.button variant="primary">登録する</x-form.button>
+                <x-form.button>登録する</x-form.button>
             </form>
         </x-ui.frame>
     @endcan
@@ -37,12 +37,12 @@
 {{-- Main --}}
 {{-- ======================================== --}}
 
-<x-ui.frame mobile variant="secondary" type="fill">
+<x-ui.frame mobile variant="accent" type="soft">
 
-    <x-ui.title title="ページネーション" size="md">
-        全 {{ $users->total() }} 件
+    <x-ui.title title="全 {{ $users->total() }} 件" size="md">
+        {{ $users->links() }}
     </x-ui.title>
-    
+
 </x-ui.frame>
 
 <div class="grid grid-cols-1 @wide:grid-cols-2 mobile:gap-2">

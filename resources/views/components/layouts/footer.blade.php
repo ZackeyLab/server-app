@@ -1,4 +1,4 @@
-<footer class="text-primary  p-4">
+<footer class="text-primary bg-primary-bg p-4">
     <div class="w-full max-w-7xl mx-auto flex items-center justify-between gap-2">
 
         {{-- ロゴ --}}

@@ -24,11 +24,11 @@
             {{-- CPU メモリ --}}
             <div class="flex flex-col">
                 <div class="flex items-center justify-between">
-                    <div class="px-2 flex flex-col items-start border-l-2 border-safe">
+                    <div class="px-2 flex flex-col items-start border-l-2 border-accent">
                         <p class="text-xs text-primary-soft">CPU</p>
                         <span class="font-bold" x-text="data?.cpu != null ? data.cpu.toFixed(2) + ' %' : '-'"></span>
                     </div>
-                    <div class="px-2 flex flex-col items-end border-r-2 border-caution">
+                    <div class="px-2 flex flex-col items-end border-r-2 border-safe">
                         <p class="text-xs text-primary-soft">メモリ</p>
                         <span class="font-bold" x-text="data?.memory != null ? data.memory.toFixed(2) + ' %' : '-'"></span>
                     </div>
@@ -48,11 +48,11 @@
             {{-- 読み書き --}}
             <div class="flex flex-col">
                 <div class="flex items-center justify-between">
-                    <div class="px-2 flex flex-col items-start border-l-2 border-safe">
+                    <div class="px-2 flex flex-col items-start border-l-2 border-accent">
                         <p class="text-xs text-primary-soft">読み込み</p>
                         <span class="font-bold" x-text="data?.read != null ? data.read.toFixed(2) + ' MB/s' : '-'"></span>
                     </div>
-                    <div class="px-2 flex flex-col items-end border-r-2 border-caution">
+                    <div class="px-2 flex flex-col items-end border-r-2 border-safe">
                         <p class="text-xs text-primary-soft">書き込み</p>
                         <span class="font-bold" x-text="data?.write != null ? data.write.toFixed(2) + ' MB/s' : '-'"></span>
                     </div>
@@ -72,11 +72,11 @@
             {{-- ネットワーク --}}
             <div class="flex flex-col">
                 <div class="flex items-center justify-between">
-                    <div class="px-2 flex flex-col items-start border-l-2 border-safe">
+                    <div class="px-2 flex flex-col items-start border-l-2 border-accent">
                         <p class="text-xs text-primary-soft">受信</p>
                         <span class="font-bold" x-text="data?.download != null ? data.download.toFixed(2) + ' Mbps' : '-'"></span>
                     </div>
-                    <div class="px-2 flex flex-col items-end border-r-2 border-caution">
+                    <div class="px-2 flex flex-col items-end border-r-2 border-safe">
                         <p class="text-xs text-primary-soft">送信</p>
                         <span class="font-bold" x-text="data?.upload != null ? data.upload.toFixed(2) + ' Mbps' : '-'"></span>
                     </div>

@@ -5,7 +5,7 @@
 {{-- ======================================== --}}
 <x-slot:top>
     <a href="{{ route('servers.index') }}"
-        class="flex justify-center items-center gap-2 text-primary-soft mr-auto">
+        class="flex justify-center items-center gap-2 text-accent mr-auto">
         <x-lucide-chevron-left class="size-4" />
         <p>一覧に戻る</p>
     </a>
@@ -43,7 +43,7 @@
                 type="number"
                 :value="$server->port"
             />
-            <x-form.button variant="primary">更新する</x-form.button>
+            <x-form.button>更新する</x-form.button>
         </form>
     </x-ui.frame>
 

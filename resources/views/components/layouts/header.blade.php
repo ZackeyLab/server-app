@@ -8,12 +8,12 @@
                 alt="{{ config('app.name') }}"
                 class="size-8 object-contain"
             >
-            <p class="text-xl font-bold">
+            <p class="text-xl font-bold text-accent">
                 {{ config('app.name') }}
             </p>
         </a>
 
-        
+
         <div class="flex items-center">
 
             {{-- ナビゲーション --}}
@@ -51,13 +51,13 @@
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
 
-                            <button
+                            <x-form.button
                                 type="submit"
-                                class="w-full flex justify-center items-center gap-2 px-3 py-1 variant-primary-fill rounded-lg"
+                                class="w-full flex justify-center items-center gap-2 px-3 py-1"
                             >
                                 <x-lucide-log-out class="size-4" />
                                 ログアウト
-                            </button>
+                            </x-form.button>
                         </form>
                     </div>
                 </div>

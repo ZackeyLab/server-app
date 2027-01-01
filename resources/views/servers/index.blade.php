@@ -1,5 +1,5 @@
 <x-layouts.app title="サーバー一覧">
-    
+
 {{-- ======================================== --}}
 {{-- Top --}}
 {{-- ======================================== --}}
@@ -14,7 +14,6 @@
 <x-slot:side>
 
     <!-- 登録操作 -->
-
     <x-ui.frame mobile>
         <x-ui.title title="サーバーの登録" size="md" icon="plus" />
         <form action="{{ route('servers.store') }}"
@@ -26,7 +25,7 @@
             <x-form.input name="name" label="名前" />
             <x-form.input name="host" label="ホスト" value="127.0.0.1" />
             <x-form.input name="port" label="ポート" type="number" value="9000" />
-            <x-form.button variant="primary">登録する</x-form.button>
+            <x-form.button>登録する</x-form.button>
         </form>
     </x-ui.frame>
 
@@ -35,12 +34,12 @@
 {{-- Main --}}
 {{-- ======================================== --}}
 
-<x-ui.frame mobile variant="secondary" type="fill">
+<x-ui.frame mobile variant="accent" type="soft">
 
-    <x-ui.title title="ページネーション" size="md">
-        全 {{ $servers->total() }} 件
+    <x-ui.title title="全 {{ $servers->total() }} 件" size="md">
+        {{ $servers->links() }}
     </x-ui.title>
-    
+
 </x-ui.frame>
 
 <div class="grid grid-cols-1 @wide:grid-cols-2 mobile:gap-2">

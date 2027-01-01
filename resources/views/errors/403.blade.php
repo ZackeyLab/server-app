@@ -21,11 +21,11 @@
                 class="w-32 h-32 object-contain"
             >
 
-            <h1 class="text-4xl font-bold text-primary">
+            <h1 class="text-4xl font-bold text-accent">
                 {{ config('app.name') }}
             </h1>
         </div>
-        
+
         <!-- 403 エラーメッセージ -->
         <div class="w-full bg-surface rounded-xl border border-border p-8 flex flex-col items-center gap-4">
             <h2 class="text-4xl font-bold text-primary">
@@ -52,7 +52,7 @@
             </p>
         </div>
 
-        
+
     </main>
 
 </body>
