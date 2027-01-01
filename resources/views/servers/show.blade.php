@@ -4,7 +4,7 @@
 {{-- Top --}}
 {{-- ======================================== --}}
 <x-slot:top>
-    <a href="{{ route('servers.index') }}" 
+    <a href="{{ route('servers.index') }}"
         class="flex justify-center items-center gap-2 text-primary-soft mr-auto">
         <x-lucide-chevron-left class="size-4" />
         <p>一覧に戻る</p>
@@ -20,7 +20,7 @@
     <!-- 更新操作 -->
     <x-ui.frame mobile>
         <x-ui.title title="サーバー情報" size="md" icon="info" />
-        <form action="{{ route('servers.update', $server) }}" 
+        <form action="{{ route('servers.update', $server) }}"
             method="POST"
             class="flex flex-col gap-2"
             onsubmit="return confirm('更新してもよろしいですか？')"
@@ -70,60 +70,66 @@
 {{-- システム --}}
 <x-ui.frame mobile x-data="polling('{{ route('servers.system', $server) }}', 0)">
     <x-ui.title title="システム" size="md" icon="monitor" />
-
     <x-ui.content title="ホスト名">
         <span x-text="data?.system?.hostname ?? '-'"></span>
     </x-ui.content>
-
-    <x-ui.content title="OS">
-        <span x-text="data?.system?.os ?? '-'"></span>
-    </x-ui.content>
-
-    <x-ui.content title="カーネル">
-        <span x-text="data?.system?.kernel ?? '-'"></span>
-    </x-ui.content>
-
-    <x-ui.content title="アーキテクチャ">
-        <span x-text="data?.system?.architecture ?? '-'"></span>
-    </x-ui.content>
+    <div class="grid grid-cols-2 @wide:grid-cols-4 gap-2">
+        <x-ui.content title="OS">
+            <span x-text="data?.system?.os ?? '-'"></span>
+        </x-ui.content>
+        <x-ui.content title="カーネル">
+            <span x-text="data?.system?.kernel ?? '-'"></span>
+        </x-ui.content>
+        <x-ui.content title="アーキテクチャ">
+            <span x-text="data?.system?.architecture ?? '-'"></span>
+        </x-ui.content>
+    </div>
 </x-ui.frame>
 
 {{-- CPU --}}
 <x-ui.frame mobile x-data="polling('{{ route('servers.system', $server) }}', 0)">
     <x-ui.title title="CPU" size="md" icon="cpu" />
-
     <x-ui.content title="モデル">
         <span x-text="data?.cpu?.name ?? '-'"></span>
     </x-ui.content>
+    <div class="grid grid-cols-2 @wide:grid-cols-4 gap-2">
+        <x-ui.content title="コア数">
+            <span x-text="data?.cpu?.cores != null ? data.cpu.cores + ' コア' : '-'"></span>
+        </x-ui.content>
+        <x-ui.content title="スレッド数">
+            <span x-text="data?.cpu?.threads != null ? data.cpu.threads + ' スレッド' : '-'"></span>
+        </x-ui.content>
+        <x-ui.content title="クロック周波数">
+            <span x-text="data?.cpu?.max_frequency != null ? (data.cpu.max_frequency / 1e9).toFixed(2) + ' GHz' : '-'"></span>
+        </x-ui.content>
+        <x-ui.content title="温度">
+            <span x-text="data?.cpu?.temperature != null ? data.cpu.temperature + ' °C' : '-'"></span>
+        </x-ui.content>
+    </div>
 
-    <x-ui.content title="コア数">
-        <span x-text="data?.cpu?.cores != null ? data.cpu.cores + ' コア' : '-'"></span>
-    </x-ui.content>
-
-    <x-ui.content title="スレッド数">
-        <span x-text="data?.cpu?.threads != null ? data.cpu.threads + ' スレッド' : '-'"></span>
-    </x-ui.content>
-
-    <x-ui.content title="クロック周波数">
-        <span x-text="data?.cpu?.max_frequency != null ? (data.cpu.max_frequency / 1e9).toFixed(2) + ' GHz' : '-'"></span>
-    </x-ui.content>
 </x-ui.frame>
 
 {{-- メモリ / ストレージ --}}
 <x-ui.frame mobile x-data="polling('{{ route('servers.system', $server) }}', 0)">
-    <x-ui.title title="メモリ/ストレージ" size="md" icon="database" />
+    <x-ui.title title="メモリ / ストレージ" size="md" icon="database" />
 
-    <x-ui.content title="メモリ容量">
-        <span x-text="data?.memory?.total != null ? (data.memory.total / 1024 ** 3).toFixed(2) + ' GiB' : '-'"></span>
-    </x-ui.content>
+    <div class="grid grid-cols-2 @wide:grid-cols-4 gap-2">
+        <x-ui.content title="メモリ容量">
+            <span x-text="data?.memory?.total != null ? (data.memory.total / 1024 ** 3).toFixed(2) + ' GiB' : '-'"></span>
+        </x-ui.content>
+        <x-ui.content title="スワップ容量">
+            <span x-text="data?.swap?.total != null  ? (data.swap.total / 1024 ** 3).toFixed(2) + ' GiB' : '-'"></span>
+        </x-ui.content>
+        <div class="flex flex-col col-span-2">
+            <x-ui.content title="ストレージ容量">
+                <span x-text="data?.storage?.total != null ?
+                    (data.storage.used / 1024 ** 3).toFixed(2) + ' / ' + (data.storage.total / 1024 ** 3).toFixed(2) + ' GiB'
+                : '-'"></span>
+            </x-ui.content>
+            <x-ui.gauge usage="(data?.storage?.used ?? 0) / (data?.storage?.total || 1) * 100" />
+        </div>
+    </div>
 
-    <x-ui.content title="スワップ容量">
-        <span x-text="data?.swap?.total != null  ? (data.swap.total / 1024 ** 3).toFixed(2) + ' GiB' : '-'"></span>
-    </x-ui.content>
-
-    <x-ui.content title="ストレージ容量">
-        <span x-text="data?.storage?.total != null ? (data.storage.total / 1024 ** 3).toFixed(2) + ' GiB' : '-'"></span>
-    </x-ui.content>
 </x-ui.frame>
 
 {{-- コンテナ --}}
@@ -154,8 +160,11 @@
             {{-- コンテナ一覧 --}}
             <template x-for="container in containers" :key="container.id">
                 <x-ui.frame variant="surface" type="soft">
-                    <div class="flex items-center justify-between gap-2 shrink-0">
-                        <p class="font-medium truncate" x-text="container.name"></p>
+                    <div class="w-full flex items-center justify-between gap-2">
+                         <div class="w-full grid grid-cols-1 @wide:grid-cols-2">
+                            <p class="text-sm font-medium truncate" x-text="container.name"></p>
+                            <p class="text-sm text-primary-soft truncate" x-text="container.image"></p>
+                         </div>
                         <span
                             class="text-sm shrink-0"
                             :class="container.state === 'running'
@@ -163,7 +172,6 @@
                             x-text="container.state === 'running' ? '稼働中' : '停止中'"
                         ></span>
                     </div>
-                    <p class="text-xs text-primary-soft truncate" x-text="container.image"></p>
                 </x-ui.frame>
             </template>
 

@@ -50,7 +50,6 @@ class ServerController extends Controller
     }
 
     // サーバーの接続状況を取得するAPIエンドポイント
-
     public function health(Server $server, ServerManagerService $manager): JsonResponse
     {
         return response()->json([
@@ -111,8 +110,8 @@ class ServerController extends Controller
         }
     }
 
-        public function metrics(Server $server, ServerManagerService $manager): JsonResponse
-        {
+    public function metrics(Server $server, ServerManagerService $manager): JsonResponse
+    {
         $data = $manager->status($server);
 
         //稼働時間
@@ -129,13 +128,15 @@ class ServerController extends Controller
         $memory_usage = $data['memory']['total'] > 0
             ? round($data['memory']['used'] / $data['memory']['total'] * 100, 2)
             : 0;
-        // Storage
-        $storage_usage = $data['storage']['total'] > 0
-            ? round($data['storage']['used'] / $data['storage']['total'] * 100, 2)
-            : 0;
+        // Disk I/O (MB/s)
+        $read = round($data['storage']['read_rate'] / 1000000, 2);
+        $write = round($data['storage']['write_rate'] / 1000000, 2);
         // Network (Mbps)
         $download = round($data['network']['rx_rate'] * 8 / 1000000, 2);
         $upload = round($data['network']['tx_rate'] * 8 / 1000000, 2);
+        // Storage
+        $storage_usage = $data['storage']['total'] > 0
+            ? round($data['storage']['used'] / $data['storage']['total'] * 100, 2) : 0;
 
         $containers = collect($manager->containers($server));
         $running = $containers->where('state', 'running')->count();
@@ -145,9 +146,11 @@ class ServerController extends Controller
             'uptime' => $uptime_str,
             'cpu' => $cpu_usage,
             'memory' => $memory_usage,
-            'storage' => $storage_usage,
+            'read' => $read,
+            'write' => $write,
             'download' => $download,
             'upload' => $upload,
+            'storage' => $storage_usage,
             'containers' => [
                 'running' => $running,
                 'total' => $total,
